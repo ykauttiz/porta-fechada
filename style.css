@@ -90,3 +90,17 @@ section[id], h2[id] { scroll-margin-top:1rem }
   :root[data-theme="light"] .skip:focus { background: var(--ink); color: var(--surface) }
 
 }
+
+.examples,.access-delta:not([hidden]) {display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-block:1rem}
+.access-delta {padding:1rem;border-radius:14px;background:color-mix(in srgb,currentColor 6%,transparent);justify-content:space-between;font-size:.91rem}
+.examples button,.access-delta button {font-size:.88rem;min-height:42px}
+#changes-only[aria-pressed=true] {outline:2px solid currentColor;outline-offset:-5px;text-decoration:underline}
+@media(prefers-reduced-motion:no-preference) {
+ .portal-art i {animation:portal-in .65s ease-out both}
+ .portal-art i:nth-child(2){animation-delay:.12s}
+ .portal-art i:nth-child(3){animation-delay:.24s}
+ .portal-art i:nth-child(4){animation-delay:.36s}
+ @keyframes portal-in {from{opacity:0;scale:.75;translate:15px 0}}
+ .verdict {animation:verdict-in .26s ease-out}
+ @keyframes verdict-in {from{opacity:.3;translate:0 4px}}
+}

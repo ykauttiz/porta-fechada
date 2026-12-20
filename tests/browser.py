@@ -79,6 +79,13 @@ with sync_playwright() as p, TemporaryDirectory() as tmp:
         assert page.evaluate("location.hash === document.querySelector('.skip').hash")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         expect(page.locator("#rule-table tbody")).to_contain_text("Regressão")
+        page.locator("#thread-demo").click()
+        expect(page.locator("#rule-table tbody")).to_contain_text("Corrigida")
+        page.locator("#changes-only").click()
+        expect(page.locator("#changes-only")).to_have_attribute("aria-pressed","true")
+        page.locator("#tickets-demo").click()
+        expect(page.locator("#changes-only")).to_have_attribute("aria-pressed","false")
+        expect(page.locator("#rule-table tbody")).to_contain_text("Regressão")
         for mode in ("dark", "light"):
             theme.select_option(mode)
             page.evaluate("document.querySelectorAll('details:not([open])').forEach(d => { d.open = true; d.dataset.scan = '1' })")

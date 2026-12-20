@@ -15,6 +15,8 @@ Abra o exemplo de tickets e expanda a **etapa decisiva**. Compare a última regr
 
 [![Comparação das regras de leitura e envio no exemplo de tickets](assets/demonstracao.webp)](https://ykauttiz.github.io/porta-fechada/)
 
+Os botões **Tickets privados** e **Convite para thread** carregam exemplos locais. Use **Só acessos alterados** para limitar a tabela às regras cuja decisão mudou. O resumo conta liberações e retiradas na busca, antes do filtro de resultado. As exportações continuam completas.
+
 ## Executar no terminal
 
 Use Node.js 20 ou superior na raiz do repositório. Execute cada exemplo separadamente.

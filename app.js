@@ -105,12 +105,20 @@ const counters = verdicts.map(status => {
 });
 function draw() {
   const selected = find("#filter").value, query = normalize(find("#rule-search").value.trim());
+  let gained = 0, lost = 0;
+  const changedOnly = find("#changes-only").getAttribute("aria-pressed") === "true";
   const counts = new Map(), shown = [];
   rows.forEach((row,index) => {
     if (query && !searchIndex[index].some(value => value.includes(query))) return;
+    if (row.before !== row.after) {
+      if (row.after) gained++;
+      else lost++;
+    } else if (changedOnly) return;
     counts.set(row.status,(counts.get(row.status) || 0) + 1);
     if (!selected || selected === row.status) shown.push(row);
   });
+  find("#access-delta").hidden = !evaluated;
+  find("#change-summary").textContent = "Na busca · " + gained + " acesso(s) liberado(s) · " + lost + " retirado(s)";
   for (const button of counters) {
     const status = button.dataset.status;
     button.textContent = status + " · " + (counts.get(status) || 0);
@@ -246,4 +254,73 @@ async function exportEvidence(format) {
 }
 find("#csv").onclick=()=>exportEvidence("csv");
 find("#download").onclick=()=>exportEvidence("json");
-apply({...example,schemaVersion:1},true);
+const ticketsDemo = {...example,schemaVersion:1};
+const threadDemo = {
+  "schemaVersion": 2,
+  "before": {
+    "everyone": "274877907968",
+    "roles": {},
+    "channels": {
+      "equipe": {
+        "overwrites": []
+      }
+    },
+    "threads": {
+      "triagem": {
+        "parent": "equipe",
+        "type": "private",
+        "members": [],
+        "locked": false,
+        "archived": false
+      }
+    }
+  },
+  "after": {
+    "everyone": "274877907968",
+    "roles": {},
+    "channels": {
+      "equipe": {
+        "overwrites": []
+      }
+    },
+    "threads": {
+      "triagem": {
+        "parent": "equipe",
+        "type": "private",
+        "members": [
+          "participante"
+        ],
+        "locked": false,
+        "archived": false
+      }
+    }
+  },
+  "rules": [
+    {
+      "name": "Participante convidado pode responder",
+      "channel": "triagem",
+      "member": "participante",
+      "roles": [],
+      "permission": "send",
+      "expect": true
+    }
+  ]
+};
+function openDemo(config) {
+  if (evaluated !== ticketsDemo && evaluated !== threadDemo &&
+      !confirm("Substituir a configuração atual pelo exemplo? Baixe uma cópia antes de continuar se quiser guardá-la.")) return;
+  generation++;
+  find("#rule-search").value = "";
+  find("#filter").value = "";
+  find("#changes-only").setAttribute("aria-pressed","false");
+  apply(config,true);
+}
+find("#changes-only").onclick = event => {
+  const button = event.currentTarget;
+  button.setAttribute("aria-pressed",String(button.getAttribute("aria-pressed") !== "true"));
+  page = 0;
+  draw();
+};
+find("#tickets-demo").onclick = () => openDemo(ticketsDemo);
+find("#thread-demo").onclick = () => openDemo(threadDemo);
+apply(ticketsDemo,true);
