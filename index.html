@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Porta Fechada</title><meta name="description" content="Compare o acesso a canais e threads do Discord antes e depois de uma mudança de cargo ou permissão, direto no navegador."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c1422'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' text-anchor='middle' fill='%2374abc3'%3EP%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=dced824e38e4">
+<link rel="stylesheet" href="style.css?v=16685ccd503a">
 <body><a class="skip" href="#principal">Ir para a comparação</a><header><b>Porta Fechada</b><a href="https://github.com/ykauttiz/porta-fechada">Código e guia ↗</a><label class="appearance">Tema
   <select id="appearance" aria-label="Tema da interface">
     <option value="system">Sistema</option>
@@ -28,7 +28,30 @@
   apply();
 })();
 </script>
-</header><main id="principal"><section class="hero"><small>Simulador de permissões</small><h1>Porta Fechada</h1><p>Confira quem pode ler e escrever antes de mudar as permissões de um canal.</p><a class="hero-link" href="#resultado">Ver resultado ↓</a><div class="portal-art" aria-hidden="true"><i></i><i></i><i></i><i></i></div></section>
+</header><main id="principal"><section class="hero"><small>Simulador de permissões</small><h1>Porta Fechada</h1><p>Confira quem pode ler e escrever antes de mudar as permissões de um canal.</p><a class="hero-link" href="#resultado">Ver resultado ↓</a><div class="scene access-model" aria-hidden="true">
+<svg viewBox="0 0 440 350" fill="none">
+ <defs>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5fd9ff" stop-opacity=".35"/><stop offset="1" stop-color="#9391ff" stop-opacity=".07"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#8988fd"/><stop offset="1" stop-color="#a4f6ff"/></linearGradient>
+  <g id="gate-plane"><rect width="148" height="192" rx="23" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/>
+    <path d="M16 22H33M39 22H44M106 170H129" stroke="#98f6ff" stroke-width="3" stroke-linecap="round"/></g>
+ </defs>
+ <g stroke="#88c4ef" stroke-opacity=".26" stroke-dasharray="3 6">
+  <path d="M0 260 410 49M0 129 388 316M13 194 339 28M116 285 439 119M50 66 425 248"/>
+  <circle cx="225" cy="160" r="146"/><circle cx="225" cy="160" r="112"/>
+ </g>
+ <g transform="translate(230,94) skewY(-24)"><use class="far-plane" href="#gate-plane"/></g>
+ <g transform="translate(161,120) skewY(-24)"><use class="mid-plane" href="#gate-plane"/></g>
+ <g transform="translate(92,143) skewY(-24)"><g class="near-plane">
+  <use href="#gate-plane"/><rect x="6" y="6" width="136" height="180" rx="18" fill="#112743" opacity=".91"/>
+  <g stroke="#89ddff" stroke-width="7" stroke-linecap="round"><path class="shackle" d="M55 89V69a19 19 0 0 1 38 0V89"/></g>
+  <rect x="41" y="82" width="66" height="55" rx="10" fill="url(#edge)"/>
+  <path d="M74 106v12" stroke="#10253f" stroke-width="6" stroke-linecap="round"/><circle cx="74" cy="104" r="6" fill="#10253f"/>
+  <path d="M32 160H118" stroke="#79a4d5" stroke-dasharray="8 5" stroke-width="3"/>
+ </g></g>
+ <path class="access-signal" d="M18 226H69L99 211M272 145 329 116H414" stroke="#a0f3ff" stroke-width="3" pathLength="1"/>
+ <circle cx="18" cy="226" r="5" fill="#a0f3ff"/><circle cx="414" cy="116" r="5" fill="#a0f3ff"/>
+</svg></div></section>
 <nav class="project-nav" aria-label="Áreas do simulador"><a href="#configuracao">Configuração</a><a href="#resultado">Resultados</a><a href="https://ykauttiz.github.io/contratempo/portfolio/">Portfólio ↗</a></nav>
  <div class="console"><section class="config" id="configuracao"><details><summary>Histórico local de comparações</summary><label>Nome da comparação<input id="history-name" maxlength="80"></label><button id="history-save">Guardar comparação</button><label>Comparações guardadas<select id="history-list"></select></label><button id="history-open">Abrir comparação</button><button id="history-remove">Remover da lista</button></details><h2>Configuração</h2>
 <div class="examples"><button id="tickets-demo" type="button">Tickets privados</button>

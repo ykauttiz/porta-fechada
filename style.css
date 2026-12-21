@@ -10,9 +10,9 @@ header b { border-left:.38rem solid #78d4f6; padding-left:.7rem }
 .hero small { color:#9cddf7 }
 .hero p { max-width:34rem }
 .hero-link { display:inline-block; margin-top:1.1rem; font-weight:650 }
-.portal-art { position:absolute; inset:0 0 0 64%; z-index:-1; background:repeating-linear-gradient(0deg,transparent 0 27px,#ffffff0a 28px),repeating-linear-gradient(90deg,transparent 0 27px,#ffffff0a 28px); overflow:hidden }
-.portal-art i { position:absolute; inset:12% 15%; border:3px solid #9adff4; border-bottom:0; transform:skewY(-12deg); box-shadow:0 0 0 7px #133753 }
-.portal-art i:nth-child(2){inset:20% 23% 12% 23%}.portal-art i:nth-child(3){inset:28% 31% 20% 31%}.portal-art i:nth-child(4){inset:36% 39% 28% 39%;background:#102133}
+
+
+
 .console { display:grid; grid-template-columns:minmax(16rem,.72fr) minmax(0,1.7fr); gap:1.2rem; align-items:start }
 .console section { min-width:0; background:#111d2d; border:1px solid #34495e; border-radius:.85rem; padding:clamp(1rem,2vw,1.8rem) }
 .console h2 { margin:0 0 1rem; font:670 1.45rem/1.25 system-ui,sans-serif; letter-spacing:-.04em }
@@ -26,7 +26,7 @@ th { font-size:.8rem; background:#1c3044 } td { vertical-align:top }
 .verdict[data-status="Regressão"],.verdict[data-status="Falha existente"] { color:#ffc5af; background:#442f31 }
 .verdict[data-status="Passou"],.verdict[data-status="Corrigida"] { color:#abedce; background:#1b3b37 }
 .skip { position:absolute; transform:translateY(-150%); z-index:5; padding:.6rem;background:#0c1422 }.skip:focus { transform:none }
-@media(max-width:840px){ .console{grid-template-columns:1fr} .portal-art{opacity:.3;inset-inline-start:72%} .hero p{max-width:75%} }
+@media(max-width:840px){ .console{grid-template-columns:1fr}  .hero p{max-width:75%} }
 .rule-overview {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.55rem;margin:1rem 0 1.4rem}
 .rule-overview button {background:#192e42;color:#daf3ff;border:1px solid #55738a;border-top:4px solid #85cce9;text-align:left;padding:.65rem}
 .rule-overview button[data-status="Regressão"] {border-top-color:#f39d88}
@@ -96,11 +96,51 @@ section[id], h2[id] { scroll-margin-top:1rem }
 .examples button,.access-delta button {font-size:.88rem;min-height:42px}
 #changes-only[aria-pressed=true] {outline:2px solid currentColor;outline-offset:-5px;text-decoration:underline}
 @media(prefers-reduced-motion:no-preference) {
- .portal-art i {animation:portal-in .65s ease-out both}
- .portal-art i:nth-child(2){animation-delay:.12s}
- .portal-art i:nth-child(3){animation-delay:.24s}
- .portal-art i:nth-child(4){animation-delay:.36s}
- @keyframes portal-in {from{opacity:0;scale:.75;translate:15px 0}}
+ 
+ 
+ 
+ 
+ 
  .verdict {animation:verdict-in .26s ease-out}
  @keyframes verdict-in {from{opacity:.3;translate:0 4px}}
+}
+
+/* Metade do painel fica reservada à ilustração, sem sobrepor a leitura. */
+main .hero {padding:clamp(1.4rem,4vw,3.5rem);border-radius:24px;isolation:isolate}
+main .hero :is(h1,p) {max-width:53%;text-wrap:balance}
+.hero .scene {position:absolute;right:0;top:0;width:46%;height:100%;display:grid;place-items:center;pointer-events:none}
+.scene svg {width:100%;height:100%;max-height:25rem;overflow:visible}
+.hero small {letter-spacing:.17em}
+@media(max-width:720px){
+ main .hero :is(h1,p) {max-width:100%}
+ main .hero h1 {font-size:clamp(2.25rem,10vw,4.4rem)}
+ .hero .scene {position:relative;width:100%;height:clamp(9rem,47vw,14rem);margin:.7rem auto -1rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero :is(h1,p,small,.hero-link){animation:welcome .67s cubic-bezier(.2,.75,.2,1) backwards}
+ .hero h1{animation-delay:70ms}
+ .hero p,.hero .hero-link{animation-delay:150ms}
+ @keyframes welcome {from{opacity:0;translate:0 12px}}
+ .scene svg {animation:scene-in .75s cubic-bezier(.2,.75,.2,1) both}
+ @keyframes scene-in {from{opacity:0;translate:3% 8%}}
+}
+
+main .hero {background:radial-gradient(ellipse at 78% 48%,#27375d 0%,transparent 57%),#0b1729;border-color:#344767}
+main .hero h1 {letter-spacing:-.065em}
+main .hero .hero-link {color:#b9ecff;border-color:#6ba0c0;border-radius:2rem;padding:.7rem 1.2rem}
+#rule-table tr:has([data-status="Regressão"]) {box-shadow:inset 3px 0 #e67577}
+#rule-table tr:has([data-status="Corrigida"]) {box-shadow:inset 3px 0 #44bcaa}
+@media(prefers-reduced-motion:no-preference) {
+ .far-plane,.mid-plane,.near-plane {animation:plane-enter .86s cubic-bezier(.22,.8,.2,1) backwards}
+ .mid-plane{animation-delay:.13s}
+ .near-plane{animation-delay:.26s}
+ @keyframes plane-enter {from{opacity:0;transform:translate(65px,-10px)}}
+ .access-signal {stroke-dasharray:1;animation:pass .9s 1s ease-out backwards}
+ @keyframes pass {from{stroke-dashoffset:1}}
+ .shackle {transform-origin:55px 89px;animation:secure .62s 1.35s ease-in-out backwards;transition:transform .45s}
+ @keyframes secure {from{transform:translateY(-12px) rotate(-18deg)}}
+ .hero:has(.hero-link:is(:hover,:focus-visible)) .shackle {transform:translateY(-12px) rotate(-18deg)}
+ .results details[open] ol {animation:welcome .33s both}
+ .rule-overview button {transition:translate .2s,box-shadow .2s}
+ .rule-overview button[aria-pressed=true] {translate:0 -2px;box-shadow:0 4px 0 #6da4bf}
 }
